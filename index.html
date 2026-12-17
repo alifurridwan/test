@@ -85,6 +85,52 @@
 #zoom-level { font-size:12px; min-width:52px !important; }
 @media print { #zoom-bar { display:none; } }
 </style>
+<style>
+@media (max-width:1023px), (pointer:coarse) {
+  html { font-size:18px; }
+  [class*="text-[10px]"], [class*="text-[11px]"] { font-size:13px !important; }
+  #mobile-bottom-nav { padding-left:2px !important; padding-right:2px !important; }
+  #mobile-bottom-nav > button[data-tab] { flex:1; min-width:0; min-height:68px; justify-content:center; padding:6px 0 !important; font-size:12px !important; gap:4px; }
+  #mobile-bottom-nav > button[data-tab] svg { width:30px; height:30px; }
+  #mobile-bottom-nav > button:not([data-tab]) { flex:none; width:60px; height:60px; padding:0; display:flex; align-items:center; justify-content:center; }
+  #mobile-bottom-nav > button:not([data-tab]) svg { width:32px; height:32px; }
+  #main-content-wrapper { padding-bottom:calc(9rem + env(safe-area-inset-bottom)) !important; }
+  #zoom-bar { bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #zoom-bar button { min-width:48px; height:48px; font-size:20px; }
+  #zoom-level { font-size:14px !important; }
+}
+@media (min-width:700px) and (pointer:coarse) {
+  html { font-size:20px; }
+  #mobile-bottom-nav > button[data-tab] { min-height:84px; font-size:16px !important; }
+  #mobile-bottom-nav > button[data-tab] svg { width:36px; height:36px; }
+  #zoom-bar { bottom:calc(112px + env(safe-area-inset-bottom)); }
+}
+</style>
+<style>
+@media (max-width:1023px), (pointer:coarse) {
+  #mobile-bottom-nav { padding-top:8px !important; }
+  #mobile-bottom-nav > button[data-tab] { min-height:88px !important; font-size:15px !important; font-weight:700; }
+  #mobile-bottom-nav > button[data-tab] svg { width:40px !important; height:40px !important; }
+  #mobile-bottom-nav > button:not([data-tab]) { width:66px !important; height:66px !important; }
+  #mobile-bottom-nav > button:not([data-tab]) svg { width:38px !important; height:38px !important; }
+  #main-content-wrapper { padding-bottom:calc(11rem * var(--fit,1)) !important; }
+  #zoom-bar { zoom:var(--fit,1); bottom:calc(116px + env(safe-area-inset-bottom)) !important; }
+  #mobile-bottom-nav { zoom:var(--fit,1); }
+}
+</style>
+<style>
+html.tablet { font-size:clamp(22px, 3vmin, 26px) !important; }
+html.tablet #admin-sidebar { display:none !important; }
+html.tablet #main-content-wrapper { margin-left:0 !important; padding-bottom:10rem !important; }
+html.tablet #mobile-bottom-nav:not(.hidden) { display:flex !important; }
+html.tablet [class*="text-[10px]"], html.tablet [class*="text-[11px]"], html.tablet .text-xs { font-size:.75rem !important; line-height:1.4 !important; }
+html.tablet button, html.tablet select, html.tablet input { min-height:48px; }
+html.tablet button svg, html.tablet button i { min-width:24px; min-height:24px; }
+html.tablet #mobile-bottom-nav > button[data-tab] { min-height:96px !important; font-size:18px !important; }
+html.tablet #mobile-bottom-nav > button[data-tab] svg { width:44px !important; height:44px !important; }
+html.tablet #zoom-bar { bottom:128px !important; }
+html.tablet #stok-grid-container .grid { grid-template-columns:1fr !important; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -1150,6 +1196,7 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <button onclick="updateStockQty('${g.key}', '${sz}', -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700">-</button>
+                                <button onclick="addStock('${g.key}', '${sz}')" class="px-2.5 h-8 rounded-lg bg-amber-100 border border-slate-300 text-xs font-bold text-emerald-950">Isi</button>
                                 <button onclick="updateStockQty('${g.key}', '${sz}', 10)" class="px-2.5 h-8 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-gold-300 text-xs font-bold">+10</button>
                             </div>
                         </div>
@@ -1168,6 +1215,14 @@
                 `;
             }).join('');
             lucide.createIcons();
+        }
+
+        function addStock(cat, sz) {
+            const input = prompt(`Jumlah stok yang masuk untuk ${cat.replace('_', ' ')} ukuran ${sz} (pcs):`);
+            if (input === null) return;
+            const n = Number(input.trim());
+            if (!Number.isInteger(n) || n <= 0) return showToast('Isi dengan angka bulat lebih dari 0.');
+            updateStockQty(cat, sz, n);
         }
 
         function updateStockQty(cat, sz, delta) {
@@ -1411,13 +1466,29 @@ window.openPwaModal = () => installPrompt ? (installPrompt.prompt(), installProm
 <script>
 let zoomNow = 1;
 function setZoom(z) {
-  zoomNow = Math.min(1.6, Math.max(0.7, Math.round(z * 10) / 10));
-  document.querySelectorAll('#admin-views, #santri-portal-view').forEach(el => el.style.zoom = zoomNow);
+  zoomNow = Math.min(2, Math.max(0.7, Math.round(z * 10) / 10));
+  document.querySelectorAll('#app-shell header, #admin-views, #santri-portal-view, #login-screen > div').forEach(el => el.style.zoom = zoomNow);
   document.getElementById('zoom-level').textContent = Math.round(zoomNow * 100) + '%';
   try { localStorage.setItem('e_seragam_zoom', zoomNow); } catch {}
 }
 let savedZoom; try { savedZoom = +localStorage.getItem('e_seragam_zoom'); } catch {}
 setZoom(savedZoom || 1);
+</script>
+<script>
+// Jika HP memakai "Situs desktop", halaman diciutkan browser; menu dibesarkan sebanding
+function fitNav() {
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const fit = touch ? Math.min(3, Math.max(1, innerWidth / screen.width)) : 1;
+  document.documentElement.style.setProperty('--fit', fit);
+}
+addEventListener('resize', fitNav); fitNav();
+addEventListener('load', () => showToast('E-Seragam versi 6'));
+</script>
+<script>
+function setTablet() {
+  document.documentElement.classList.toggle('tablet', navigator.maxTouchPoints > 0 && Math.min(innerWidth, innerHeight) >= 600);
+}
+addEventListener('resize', setTablet); setTablet();
 </script>
 </body>
 </html>
