@@ -131,6 +131,19 @@ html.tablet #mobile-bottom-nav > button[data-tab] svg { width:44px !important; h
 html.tablet #zoom-bar { bottom:128px !important; }
 html.tablet #stok-grid-container .grid { grid-template-columns:1fr !important; }
 </style>
+<style>
+@media (max-width:1023px), (pointer:coarse) {
+  #mobile-bottom-nav { padding-top:4px !important; }
+  html body #mobile-bottom-nav > button[data-tab] { min-height:60px !important; font-size:12px !important; gap:2px; }
+  html body #mobile-bottom-nav > button[data-tab] svg { width:26px !important; height:26px !important; }
+  html body #mobile-bottom-nav > button:not([data-tab]) { width:52px !important; height:52px !important; min-height:0; }
+  html body #mobile-bottom-nav > button:not([data-tab]) svg { width:28px !important; height:28px !important; }
+  html body #zoom-bar { bottom:calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+html.tablet body #mobile-bottom-nav > button[data-tab] { min-height:68px !important; font-size:14px !important; }
+html.tablet body #mobile-bottom-nav > button[data-tab] svg { width:30px !important; height:30px !important; }
+html.tablet body #zoom-bar { bottom:92px !important; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -593,8 +606,8 @@ html.tablet #stok-grid-container .grid { grid-template-columns:1fr !important; }
             <button data-tab="santri" onclick="switchTab('santri')" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-semibold">
                 <i data-lucide="users" class="w-5 h-5"></i> Santri
             </button>
-            <button onclick="openScannerModal('admin')" class="-mt-5 w-13 h-13 p-3.5 rounded-2xl gold-gradient text-emerald-950 shadow-lg border-2 border-white">
-                <i data-lucide="scan-barcode" class="w-6 h-6"></i>
+            <button data-tab="scan" onclick="openScannerModal('admin')" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-semibold text-slate-500">
+                <i data-lucide="scan-barcode" class="w-5 h-5"></i> Scan
             </button>
             <button data-tab="stok" onclick="switchTab('stok')" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-semibold relative">
                 <i data-lucide="boxes" class="w-5 h-5"></i> Stok
@@ -1482,7 +1495,7 @@ function fitNav() {
   document.documentElement.style.setProperty('--fit', fit);
 }
 addEventListener('resize', fitNav); fitNav();
-addEventListener('load', () => showToast('E-Seragam versi 6'));
+addEventListener('load', () => showToast('E-Seragam versi 8'));
 </script>
 <script>
 function setTablet() {

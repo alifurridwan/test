@@ -1,4 +1,4 @@
-const CACHE='e-seragam-v6';
+const CACHE='e-seragam-v8';
 const FILES=["./", "chart.umd.js", "fonts.css", "icon-192.png", "icon-512.png", "index.html", "jspdf.plugin.autotable.min.js", "jspdf.umd.min.js", "lucide.min.js", "manifest.webmanifest", "playfair-display-latin-600-normal.woff2", "playfair-display-latin-700-normal.woff2", "plus-jakarta-sans-latin-400-normal.woff2", "plus-jakarta-sans-latin-500-normal.woff2", "plus-jakarta-sans-latin-600-normal.woff2", "plus-jakarta-sans-latin-700-normal.woff2", "tailwind.css", "xlsx.full.min.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('e-seragam-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
