@@ -8,47 +8,24 @@
     <meta name="description" content="Sistem pendataan ukuran seragam santri berbasis barcode KTS, manajemen stok, antrean konveksi custom, dan laporan otomatis.">
     
     <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    },
-                    colors: {
-                        emerald: {
-                            850: '#043f30',
-                            900: '#064e3b',
-                            950: '#022c22',
-                        },
-                        gold: {
-                            300: '#fcd34d',
-                            400: '#fbbf24',
-                            500: '#d4af37',
-                            600: '#b8941f',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
 
     <!-- Icons: Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="lucide.min.js"></script>
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="chart.umd.js"></script>
     <!-- SheetJS for Excel Export -->
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="xlsx.full.min.js"></script>
     <!-- jsPDF & AutoTable for PDF Export -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="jspdf.umd.min.js"></script>
+    <script src="jspdf.plugin.autotable.min.js"></script>
 
     <style>
         /* Glassmorphism & Custom Scrollbar */
@@ -1404,5 +1381,12 @@
 
         window.onload = initApp;
     </script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+let installPrompt;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+const showGuide = window.openPwaModal;
+window.openPwaModal = () => installPrompt ? (installPrompt.prompt(), installPrompt = null) : showGuide();
+</script>
 </body>
 </html>
