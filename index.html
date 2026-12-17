@@ -73,6 +73,18 @@
             #print-area { position: absolute; left: 0; top: 0; width: 100%; background: white; padding: 20px; }
         }
     </style>
+<style>
+/* HP & tablet (termasuk tablet landscape): menu bawah, tanpa sidebar */
+@media (max-width:1023px), (pointer:coarse) {
+  #admin-sidebar { display:none !important; }
+  #main-content-wrapper { margin-left:0 !important; padding-bottom:calc(6rem + env(safe-area-inset-bottom)) !important; }
+  #mobile-bottom-nav:not(.hidden) { display:flex !important; padding-bottom:calc(.375rem + env(safe-area-inset-bottom)); }
+}
+#zoom-bar { position:fixed; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:35; display:flex; background:#fff; border:1px solid #cbd5e1; border-radius:999px; box-shadow:0 4px 14px #0002; overflow:hidden; }
+#zoom-bar button { min-width:40px; height:40px; font-weight:700; color:#064e3b; }
+#zoom-level { font-size:12px; min-width:52px !important; }
+@media print { #zoom-bar { display:none; } }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -543,6 +555,9 @@
             </button>
             <button data-tab="custom" onclick="switchTab('custom')" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-semibold">
                 <i data-lucide="scissors" class="w-5 h-5"></i> Custom
+            </button>
+            <button data-tab="rekap" onclick="switchTab('rekap')" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[10px] font-semibold">
+                <i data-lucide="file-text" class="w-5 h-5"></i> Rekap
             </button>
         </nav>
     </div>
@@ -1387,6 +1402,22 @@ let installPrompt;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
 const showGuide = window.openPwaModal;
 window.openPwaModal = () => installPrompt ? (installPrompt.prompt(), installPrompt = null) : showGuide();
+</script>
+<div id="zoom-bar">
+  <button onclick="setZoom(zoomNow - 0.1)" aria-label="Perkecil">−</button>
+  <button id="zoom-level" onclick="setZoom(1)" aria-label="Kembali ke 100%">100%</button>
+  <button onclick="setZoom(zoomNow + 0.1)" aria-label="Perbesar">+</button>
+</div>
+<script>
+let zoomNow = 1;
+function setZoom(z) {
+  zoomNow = Math.min(1.6, Math.max(0.7, Math.round(z * 10) / 10));
+  document.querySelectorAll('#admin-views, #santri-portal-view').forEach(el => el.style.zoom = zoomNow);
+  document.getElementById('zoom-level').textContent = Math.round(zoomNow * 100) + '%';
+  try { localStorage.setItem('e_seragam_zoom', zoomNow); } catch {}
+}
+let savedZoom; try { savedZoom = +localStorage.getItem('e_seragam_zoom'); } catch {}
+setZoom(savedZoom || 1);
 </script>
 </body>
 </html>
