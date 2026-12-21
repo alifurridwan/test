@@ -1,0 +1,37 @@
+{
+ "name": "Ausath Konveksi",
+ "short_name": "Ausath",
+ "description": "Aplikasi pendataan seragam Ausath Konveksi",
+ "lang": "id",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#022c22",
+ "theme_color": "#064e3b",
+ "icons": [
+  {
+   "src": "icon-192-any.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512-any.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any"
+}
